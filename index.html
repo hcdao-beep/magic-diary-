@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>magic diary</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="magic diary — a diary clock for keeping little moments.">
+
+<!-- Home Screen / full-screen app tags -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="magic diary">
+<meta name="application-name" content="magic diary">
+<meta name="theme-color" content="#FFC6DF">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Gaegu:wght@400;700&amp;family=M+PLUS+Rounded+1c:wght@400;700;800&amp;family=Pixelify+Sans:wght@500;600;700&amp;display=swap">
+
+<style>
+  /* ---- The page around the app: plain white, yours to design ---- */
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: #FFFFFF;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  #page {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---- The app itself: always exactly iPhone size on desktop ---- */
+  #app-frame {
+    position: relative;
+    flex-shrink: 0;
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    touch-action: manipulation;
+  }
+  #screen { width: 100%; height: 100%; }
+
+  /* ---- On a phone: the app fills the whole screen ---- */
+  @media (max-width: 500px) {
+    html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+    #page { min-height: 0; height: 100%; padding: 0; display: block; }
+    #app-frame { width: 100vw; height: 100vh; height: 100dvh; }
+    #screen > div { width: 100% !important; height: 100% !important; }
+  }
+</style>
+<!-- each screen's own animations are swapped in here -->
+<style id="screen-css"></style>
+</head>
+<body>
+<div id="page">
+  <div id="app-frame">
+    <div id="screen"></div>
+  </div>
+</div>
+<script src="app/screens.js"></script>
+<script src="app/runtime.js"></script>
+</body>
+</html>
