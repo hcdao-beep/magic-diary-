@@ -2,72 +2,191 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>magic diary</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="magic diary — a diary clock for keeping little moments.">
-
-<!-- Home Screen / full-screen app tags -->
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="magic diary">
-<meta name="application-name" content="magic diary">
-<meta name="theme-color" content="#FFC6DF">
-<meta name="format-detection" content="telephone=no">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>magic diary — project documentation</title>
+<meta name="description" content="magic diary: project documentation — research, ideas, process and the app.">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
-<link rel="manifest" href="manifest.webmanifest">
-
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DotGothic16&amp;family=Gaegu:wght@400;700&amp;family=M+PLUS+Rounded+1c:wght@400;700;800&amp;family=Pixelify+Sans:wght@500;600;700&amp;display=swap">
-
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Nunito:wght@500;700;800&amp;display=swap" rel="stylesheet">
 <style>
-  /* ---- The page around the app: plain white, yours to design ---- */
-  html, body { margin: 0; padding: 0; }
-  body {
-    background: #FFFFFF;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
-  #page {
-    min-height: 100vh;
-    box-sizing: border-box;
-    padding: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* ---- The app itself: always exactly iPhone size on desktop ---- */
-  #app-frame {
-    position: relative;
-    flex-shrink: 0;
-    width: 390px;
-    height: 844px;
-    overflow: hidden;
-    touch-action: manipulation;
-  }
-  #screen { width: 100%; height: 100%; }
-
-  /* ---- On a phone: the app fills the whole screen ---- */
-  @media (max-width: 500px) {
-    html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-    #page { min-height: 0; height: 100%; padding: 0; display: block; }
-    #app-frame { width: 100vw; height: 100vh; height: 100dvh; }
-    #screen > div { width: 100% !important; height: 100% !important; }
-  }
+body{margin:0;background:#FFE3F0}
+a{color:#C2187A}a:hover{color:#4B1238}
+.t{margin:0;font-family:'Gaegu',sans-serif;font-weight:700;line-height:1;color:#FF5FA8;-webkit-text-stroke:7px #FFFFFF;paint-order:stroke fill;filter:drop-shadow(2px 0 0 #4B1238) drop-shadow(-2px 0 0 #4B1238) drop-shadow(0 2px 0 #4B1238) drop-shadow(0 -2px 0 #4B1238) drop-shadow(0 4px 0 #FFD966)}
+.card{background:#FFFDF6;border-radius:14px;box-shadow:0 0 0 2px #4B1238,4px 5px 0 rgba(75,18,56,.18)}
+.ph{border:2px dashed #E58AB8;border-radius:12px;background:#FFF5FA;color:#8A3D68}
+.chip{display:inline-block;font-family:'Gaegu',sans-serif;font-size:19px;font-weight:700;padding:2px 12px;border-radius:6px;background:#FFFFFF;box-shadow:0 0 0 2px #4B1238;color:#4B1238}
+.shot{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 0 0 2px #4B1238,5px 6px 0 rgba(75,18,56,.2)}
 </style>
-<!-- each screen's own animations are swapped in here -->
-<style id="screen-css"></style>
+<style>html{scroll-behavior:smooth} section[id]{scroll-margin-top:84px} img{max-width:100%}</style>
 </head>
 <body>
-<div id="page">
-  <div id="app-frame">
-    <div id="screen"></div>
-  </div>
+<div style="min-height: 100vh; background: linear-gradient(180deg, #FF9ACB 0px, #FFC8E1 720px, #FFE3F0 1400px, #FFF1F7 100%); font-family: 'Nunito', system-ui, sans-serif; color: #4B1238">
+
+<nav aria-label="Sections" style="position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 32px; background: rgba(255,253,246,.92); border-bottom: 2px solid #4B1238">
+<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 10px"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FF5FA8" stroke="#4B1238" stroke-width="2.5"></circle><path d="M3.5 21h33" stroke="#4B1238" stroke-width="2.5"></path><path d="M4 22a16 16 0 0 0 32 0z" fill="#FFFFFF"></path><path d="M3.5 21h33" stroke="#4B1238" stroke-width="2.5"></path><ellipse cx="14" cy="12" rx="5" ry="3" fill="#FFFFFF" opacity=".75"></ellipse></svg><span class="t" style="font-size: 30px; -webkit-text-stroke-width: 5px">magic diary</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-family: 'Gaegu', sans-serif; font-size: 21px; font-weight: 700">
+<a href="#question">question</a><a href="#research">research</a><a href="#ideas">ideas</a><a href="#process">process</a><a href="#app">the app</a><a href="#reflection">reflection</a>
 </div>
-<script src="screens.js"></script>
-<script src="runtime.js"></script>
+</nav>
+
+<main style="max-width: 1160px; margin: 0 auto; padding: 0 28px 80px; display: flex; flex-direction: column; gap: 112px; position: relative">
+
+<section id="top" aria-label="Hero" style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding-top: 72px">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span class="chip" style="align-self: flex-start">a clock that keeps your seconds</span>
+<h1 class="t" style="font-size: 112px; -webkit-text-stroke-width: 10px">magic diary</h1>
+<p style="margin: 0; font-size: 24px; line-height: 1.45; font-weight: 700; max-width: 560px">A pocket clock that asks “this second won’t come back, keep it?”, then turns kept moments into a diary, stickers and time capsules you open with friends years later.</p>
+<p style="margin: 0; font-size: 16px; font-weight: 700; opacity: .8">by Hillary Dao · DES 112 · Fall 2026</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 6px">
+<a href="https://hcdao-beep.github.io/magic-diary-/#/Main" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 10px; text-decoration: none; font-family: 'Gaegu', sans-serif; font-size: 26px; font-weight: 700; color: #FFFFFF; background: linear-gradient(180deg, #FF8CC4 0%, #FF4FA0 55%, #E0368A 100%); box-shadow: 0 0 0 2px #4B1238, inset 0 3px 0 rgba(255,255,255,.5), 0 5px 0 #A3245F">open the live demo ›</a>
+
+</div>
+</div>
+<div style="flex: 0 1 320px; min-width: 240px; margin: 0 auto"><img class="shot" src="images/home-screen.jpg" alt="magic diary home screen: a pastel clock, a save this moment button and today's kept moments"></div>
+</section>
+
+<section id="question" aria-labelledby="q-h" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="q-h" class="t" style="font-size: 64px">the question</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 22px">
+<div class="card" style="flex: 1 1 340px; padding: 26px 28px; display: flex; flex-direction: column; gap: 10px">
+<span class="chip" style="align-self: flex-start; background: #FFD966">the brief</span>
+<p style="margin: 0; font-size: 22px; line-height: 1.45; font-weight: 800">How do people and cultures understand and engage with time?</p>
+</div>
+<div class="card" style="flex: 2 1 520px; padding: 26px 28px; display: flex; flex-direction: column; gap: 12px">
+<span class="chip" style="align-self: flex-start; background: #A9DBF5">my angle</span>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Clocks measure time, but they never ask what it was worth. My idea is something people would want to interact with daily.&nbsp;I use a Hobonichi planner, and for being busy and forgetful people. Which is a flexible book that is a planner, a diary and a scrapbook at once, made fun with stickers. magic diary turns that into an app with a familiar, nostalgic pixel interface, so keeping a second, planning a day and remembering everything all in one place.</p>
+</div>
+</div>
+<div class="card" style="padding: 22px 26px; display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: baseline"><span class="chip">designed for</span><span style="font-size: 18px; line-height: 1.5; flex: 1 1 420px">EVERYBODY — like the travelers, designers, med students, parents I interviewed —&nbsp; feel the quarter rushing past, and keep their memories scattered across camera rolls, Snap memories and social media.</span></div>
+</section>
+
+<section id="research" aria-labelledby="r-h" style="display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px">
+<h2 id="r-h" class="t" style="font-size: 64px">research</h2>
+
+</div>
+
+<h3 style="margin: 0; font-family: 'Gaegu', sans-serif; font-size: 34px">3 user interviews</h3>
+<div class="card" style="padding: 18px 22px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline; background: #FFFFFF"><span class="chip" style="background: #A9DBF5">what I asked</span><ol style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.6; flex: 1 1 520px"><li>How do you orient time into your lifestyle?</li><li>Do you feel time is passing by too slow or too fast?</li><li>How do you deal with that?</li><li>How do you keep track of moments in your life?</li></ol></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+<article class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 8px"><span class="chip" style="align-self: flex-start">interview 1</span><p style="margin: 0; font-weight: 800">Friend 1 · engineering student</p><p style="margin: 0; font-size: 15px; line-height: 1.5"><b>keeping time:</b> Lives by many alarms and an Apple Watch; wakes and sleeps at the same time every day.</p><p style="margin: 0; font-size: 15px; line-height: 1.5"><b>learned:</b> Time feels too fast — projects and midterms stack up and graduation is close. Walking with music slows her down; she keeps moments in photos and a private “spam” account he looks back on. In her family, time means responsibility and respect. Being late says you’re disorganized.</p></article>
+<article class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 8px"><span class="chip" style="align-self: flex-start">interview 2</span><p style="margin: 0; font-weight: 800">Friend 2 · design student</p><p style="margin: 0; font-size: 15px; line-height: 1.5"><b>keeping time:</b> Has little clocks around her apartment and several alarms.</p><p style="margin: 0; font-size: 15px; line-height: 1.5"><b>learned:</b> Professors’ workload makes the quarter fly fast. Trying new things slows time down. Her family isn’t punctual unless they have to be. They are less organized, but more relaxed. Old swinging clocks feel calming rather than a timer. She journals, rewatches Snap memories and her Instagram archive, and keeps most of her routine in her head.</p></article>
+<article class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 8px"><span class="chip" style="align-self: flex-start">interview 3</span><p style="margin: 0; font-weight: 800">Roommate · med student</p><p style="margin: 0; font-size: 15px; line-height: 1.5"><b>keeping time:</b> One wake-up alarm; plans each week in Google Calendar.</p><p style="margin: 0; font-size: 15px; line-height: 1.5"><b>learned:</b> Class feels slow but assignments and activities fly by. New hobbies and new routes help slow time down. In Vietnamese culture, people aren't strict on time, but her family is strict about it, maybe because they live in America. Time is stressful because there’s never enough. She keeps memories in her photo album.</p></article>
+<article class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; background: #FFD966; grid-column: 1 / -1"><span class="chip" style="align-self: flex-start">what it added up to</span><p style="margin: 0; font-size: 16px; line-height: 1.55; font-weight: 700">Everyone feels time going too fast, runs their day on alarms and calendars, and slows down by doing something new. Their memories are scattered across photos and social media — nobody had one calm place to plan a day and keep its moments.</p></article>
+</div>
+
+<h3 style="margin: 0; font-family: 'Gaegu', sans-serif; font-size: 34px">5 examples of cultural time</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+<li class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: Gaegu, sans-serif; font-size: 24px">1 · time as respect</b><span style="font-size: 14px; line-height: 1.5">A family where being on time means respecting others. The day is short, so make the most of it. (interview 1)</span></li>
+<li class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Gaegu', sans-serif; font-size: 24px">2 · relaxed family time</b><span style="font-size: 14px; line-height: 1.5">A family that isn’t punctual unless it has to be: less organized, more at ease. Swinging clocks feel calmer than timers. (interview 2)</span></li>
+<li class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: Gaegu, sans-serif; font-size: 24px">3 · Vietnamese Culture</b><span style="font-size: 14px; line-height: 1.5">Relaxed and unhurried in Vietnam, but stricter for her family living in America. Culture bends with place. (interview 3)</span></li>
+<li class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Gaegu', sans-serif; font-size: 24px">4 · the Hobonichi planner</b><span style="font-size: 14px; line-height: 1.5">A Japanese one-page-a-day book people use as planner, diary, travel log or commonplace book; stickers are a big part of its culture.</span></li>
+<li class="card" style="padding: 18px; display: flex; flex-direction: column; gap: 8px"><b style="font-family: 'Gaegu', sans-serif; font-size: 24px">5 · nostalgic interfaces</b><span style="font-size: 14px; line-height: 1.5">Retro pixel UI is returning: when things feel chaotic, people retreat to the familiar — textures, chunky controls and imperfection.</span></li>
+</ol>
+
+<h3 style="margin: 0; font-family: 'Gaegu', sans-serif; font-size: 34px">desk research</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px">
+<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px"><span class="chip" style="align-self: flex-start; background: #FFC8E1">planner research</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><a href="https://www.gentlemanstationer.com/blog/2017/1/2/hobonichi-techo-thoughts-after-one-year">The Gentleman Stationer</a>: the Hobonichi’s pages don’t force it to be only a planner — it can be a journal or life log — and looking back at small details of uneventful days is a joy.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><a href="https://www.happymailstudios.com/blogs/studio-notes/what-is-a-hobonichi">Happy Mail Studios</a>: people love that it bends to however they use it; stickers make it fun, and a planner that also lets you be creative makes planning a week less stressful.</p></article>
+<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px"><span class="chip" style="align-self: flex-start; background: #A9DBF5">nostalgia research</span>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; font-weight: 800">Why is a nostalgic interface appealing today?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55"><a href="https://www.newsletter.designproject.io/p/design-for-nostalgia-why-pixel-art-and-retro-ui-are-dominating-2025">Design Project</a>: design fatigue makes apps blur together, so a Windows-95-like look feels refreshing. People still crave imperfection, real textures and physical controls — “when everything feels uncertain, we retreat to the familiar.”</p></article>
+</div>
+
+<h3 style="margin: 0; font-family: 'Gaegu', sans-serif; font-size: 34px">Are.na gallery</h3>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="chip" style="align-self: flex-start; background: #FFC8E1">theme · decorating everyday memories</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="images/sticker-notebook.jpg" alt="A red notebook cover layered with character stickers, puffy stickers and a stamp-shaped Miffy sticker" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 2px #4B1238; background: #FFFFFF"><figcaption style="font-size: 13px; line-height: 1.4">My own sticker-covered Hobonichi I carry everywhere: every sticker is a small choice that makes an ordinary object feel like mine.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="images/photo-album.jpg" alt="A photo album page with two snapshots of friends decorated with glittery and character stickers" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 2px #4B1238; background: #FFFFFF"><figcaption style="font-size: 13px; line-height: 1.4">A photo album page of me and my friends, decorated with glitter and character stickers.&nbsp;</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="images/hobonichi-weeks.jpg" alt="An open Hobonichi Weeks spread with a handwritten weekly plan, to-do checklist and layers of stickers" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 2px #4B1238; background: #FFFFFF"><figcaption style="font-size: 13px; line-height: 1.4">Not mine, but the idea of customizing a grueling day</figcaption></figure>
+
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"></figure>
+
+</div></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><span class="chip" style="align-self: flex-start; background: #FFD966">theme · 2000s kawaii interfaces</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="images/sayclub-card.gif" alt="A 2000s Korean Sayclub avatar card asking “what color suits me today?” with a bunny in a bumper car and a pearl heart" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 2px #4B1238; background: #FFFFFF"><figcaption style="font-size: 13px; line-height: 1.4">2000s Korean avatar card: glossy pink frames, bows and pearl hearts. The source of my bubbly lettering and sparkle confetti.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="images/ds-recipe-game.jpg" alt="A Nintendo DS cooking game screen: a crepe recipe on a ring-bound notebook page with a date strip and menu list" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 2px #4B1238; background: #FFFFFF"><figcaption style="font-size: 13px; line-height: 1.4">Journal inspiration</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="images/mellchan-ad.jpg" alt="A Japanese Mell-chan toy-shop ad with a sticker-covered drink tumbler, polka dots, stars and rounded labels" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; box-shadow: 0 0 0 2px #4B1238; background: #FFFFFF"><figcaption style="font-size: 13px; line-height: 1.4">I like the typography in this one</figcaption></figure>
+
+</div></div>
+</div>
+</section>
+
+<section id="ideas" aria-labelledby="i-h" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="i-h" class="t" style="font-size: 64px">ideas</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 760px">Five four-sentence sketches, written before anything was drawn.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; box-shadow: 0 0 0 3px #FF5FA8, 5px 6px 0 rgba(75,18,56,.2)"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><b style="font-family: 'Gaegu', sans-serif; font-size: 26px">1 · magic diary</b><span class="chip" style="background: #FF5FA8; color: #FFFFFF; font-size: 16px">chosen</span></div><p style="margin: 0; font-size: 15px; line-height: 1.55">A time app that helps you see your growth and progress. It's a creative space to make your planner and photo album, so users can be creative on how they want to express themselves. This app can be used for school, traveling,&nbsp; fitness, and much more.&nbsp;</p></article>
+<article class="ph" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; background-color: #ffffff"><b style="font-family: 'Gaegu', sans-serif; font-size: 26px">Planner app</b><p style="margin: 0; font-size: 15px; line-height: 1.55">A customizable planner app that helps the user be more organized. The planner is customizable with stickers and colors. It can be used to post on your story to share your day and share your creativity. Users can also share their plans to their friends</p></article>
+<article class="ph" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; background-color: #ffffff"><b style="font-family: 'Gaegu', sans-serif; font-size: 26px">A virtual girlfriend in your alarm clock</b><p style="margin: 0; font-size: 15px; line-height: 1.55">A virtual girlfriend that reminds you to be on time for whatever alarm you set up. The user can choose the girlfriend's personality. The girlfriend can develop character growth through AI. The user is allowed to have minimum conversation with their virtual girlfriend.</p></article>
+<article class="ph" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; background-color: #ffffff"><b style="font-family: 'Gaegu', sans-serif; font-size: 26px">An alarm that plays your current top 10 songs</b><p style="margin: 0; font-size: 15px; line-height: 1.55">The user would connect their spotify to this app and it would play their favorite songs as alarms. They can even discover new music if they use the recommended feature.&nbsp;</p></article><article class="ph" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; background-color: #ffffff"><b style="font-family: 'Gaegu', sans-serif; font-size: 26px">Memories clock</b><p style="margin: 0; font-size: 15px; line-height: 1.55">The user fiddles with the sticks of the clock and wherever it lands it shows a memory of that time. It can show what you texted, what song you listened to, and what photos you took. Nothing will be archived, it's like a blindbox. Users can press and hold the clock, change the speed to not hold it for short or long<br></p></article>
+
+<article class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 10px; background: #FFD966"><b style="font-family: 'Gaegu', sans-serif; font-size: 26px">why this one</b><p style="margin: 0; font-size: 15px; line-height: 1.55">It answered what I heard: friends running on alarms, feeling time rush, and keeping memories in scattered places. Like a Hobonichi, it’s something to touch every day that bends to you — planner, diary and scrapbook in one — and it works at every scale of time: a second, a day, a month, years.</p></article>
+</div>
+</section>
+
+<section id="process" aria-labelledby="p-h" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="p-h" class="t" style="font-size: 64px">process</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 820px">My commentary with CLAUDE</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">
+<li class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px"><span class="chip" style="flex: none; align-self: flex-start">v1 · website</span><div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 800; font-size: 17px">“it doesnt look like the app at all, the font, colors, buttons, etc”</p><p style="margin: 0; font-size: 15px; line-height: 1.5">The first website was a generic layout. It was rebuilt straight from the app’s own screens, so the clock, pixel icons and glossy buttons carried over.</p></div></li>
+<li class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px"><span class="chip" style="flex: none; align-self: flex-start">v2 · home</span><div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 800; font-size: 17px">“take out the heading options and put them as symbols… around the clock” · “the same style as the capsule like how its 3d”</p><p style="margin: 0; font-size: 15px; line-height: 1.5">The menu became six glossy 3D objects orbiting the clock — camera, friends, profile, diary, sticker heart and capsule — that shake on hover.</p></div></li>
+
+<li class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px"><span class="chip" style="flex: none; align-self: flex-start">v3 · type</span><div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 800; font-size: 17px">“a white circle on all the letters… slightly different shades… under the same color category”</p><p style="margin: 0; font-size: 15px; line-height: 1.5">Titles became bubbly Korean-game lettering: each letter fades into a neighbouring shade with a small gloss dot at its upper left. The wordmark kept its original color.</p></div></li>
+<li class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px"><span class="chip" style="flex: none; align-self: flex-start">v4 · my day</span><div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 800; font-size: 17px">“days of the week on the side like notebook tabs” · “if they save it within 30 days it will be archived”</p><p style="margin: 0; font-size: 15px; line-height: 1.5">The journal became a planner binder with day tabs, post-its, text colors and checklists, resize and rotate, copy/paste and a 30-day archive rule.</p></div></li>
+<li class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px"><span class="chip" style="flex: none; align-self: flex-start">v5 · keeping</span><div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 800; font-size: 17px">“when i select the option ‘Keep for myself’ it doesnt save to my album”</p><p style="margin: 0; font-size: 15px; line-height: 1.5">Testing like a user found broken loops. Kept moments now land in the album and on home with their stickers, and sealed capsules appear on the capsules page.</p></div></li>
+<li class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px"><span class="chip" style="flex: none; align-self: flex-start; background: #C9EE9A">v6 · lime aqua</span><div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 800; font-size: 17px">“another theme where its not girly… green and white and gray” · “i want it to look professional”</p><p style="margin: 0; font-size: 15px; line-height: 1.5">A second theme: glossy early-2000s green and gray, faceless buddy icons, an instant-messenger friends feed, thumbtacks instead of washi tape, no hearts or patterns.</p></div></li>
+<li class="card" style="padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 10px 24px"><span class="chip" style="flex: none; align-self: flex-start">v7 · phone</span><div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 6px"><p style="margin: 0; font-weight: 800; font-size: 17px">“can all the updates with the aesthetic and features be added on to the phone app version”</p><p style="margin: 0; font-size: 15px; line-height: 1.5">Everything from the website moved back to the phone app; the diary binder was re-laid out to scroll on a 390px screen.</p></div></li>
+</ol>
+</section>
+
+<section id="app" aria-labelledby="a-h" style="display: flex; flex-direction: column; gap: 28px">
+
+
+
+<h3 style="margin: 0; font-family: 'Gaegu', sans-serif; font-size: 34px">wordmark explorations</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<figure class="card" style="margin: 0; padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: center"><span style="font-family: 'Gaegu', sans-serif; font-size: 52px; font-weight: 700; color: #FF5FA8">magic diary</span><figcaption style="font-size: 13px; text-align: center">01 · flat Gaegu, app color</figcaption></figure>
+<figure class="card" style="margin: 0; padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: center"><span class="t" style="font-size: 52px">magic diary</span><figcaption style="font-size: 13px; text-align: center">02 · sticker outline + yellow drop (final)</figcaption></figure>
+<figure class="card" style="margin: 0; padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: center"><span class="t" style="font-size: 52px; color: #FF7AB0; background: linear-gradient(180deg, #FF9ACB, #E0368A); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent">magic diary</span><figcaption style="font-size: 13px; text-align: center">03 · per-letter shade shift, tried and rolled back</figcaption></figure>
+<figure class="card" style="margin: 0; padding: 22px; display: flex; flex-direction: column; gap: 12px; align-items: center; background: #EEF2EF"><span style="font-family: 'Lucida Grande', 'Lucida Sans Unicode', sans-serif; font-size: 40px; font-weight: 700; color: #2C3A33">magic diary</span><figcaption style="font-size: 13px; text-align: center; color: #2C3A33">04 · lime aqua: plain, professional</figcaption></figure>
+</div>
+
+<h3 style="margin: 0; font-family: 'Gaegu', sans-serif; font-size: 34px">icon explorations</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img class="shot" style="border-radius: 14px" src="images/icons-pink.jpg" alt="pink theme icon set: camera, bunny and hamster, mochi with bow, diary, sticker heart, capsule around the clock"><figcaption style="font-size: 14px">bubblegum pink: 2000s Japanese-kawaii 3D icons orbit the clock</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img class="shot" style="border-radius: 14px" src="images/icons-lime.jpg" alt="lime aqua icon set: glossy green faceless buddies, plain book and sticker"><figcaption style="font-size: 14px">lime aqua: faceless glossy buddies, plain book and sticker square</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px"><img class="shot" style="border-radius: 14px" src="images/website-home.jpg" alt="the website home page in bubblegum pink"><figcaption style="font-size: 14px">the website home, where the icons live</figcaption></figure>
+</div>
+</section>
+
+<section id="reflection" aria-labelledby="f-h" style="display: flex; flex-direction: column; gap: 24px">
+<h2 id="f-h" class="t" style="font-size: 64px">reflection</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px">
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><span class="chip" style="align-self: flex-start; background: #C9EE9A">what worked</span><p style="margin: 0; font-size: 15px; line-height: 1.55">The interactions and customzation<br></p></div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><span class="chip" style="align-self: flex-start; background: #FFC8E1">what did not</span><p style="margin: 0; font-size: 15px; line-height: 1.55">Getting the exact style I want</p></div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><span class="chip" style="align-self: flex-start; background: #A9DBF5">what’s next</span><p style="margin: 0; font-size: 15px; line-height: 1.55">I would like to keep designing the app</p></div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><span class="chip" style="align-self: flex-start; background: #FFD966">how I used AI</span><p style="margin: 0; font-size: 15px; line-height: 1.55">Claude built the app, website and this page from my written prompts and reference images; I directed the look, tested every flow and decided what to keep.</p></div>
+</div>
+<div class="card" style="padding: 24px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 4px"><span class="t" style="font-size: 40px">credits</span><span style="font-size: 15px">Hillary Dao · interviewees [Hanyi, Nina, Laura] · type: Gaegu &amp; Nunito (Google Fonts) · built with Claude</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+
+
+
+</div>
+</div>
+</section>
+</main>
+</div>
 </body>
 </html>
